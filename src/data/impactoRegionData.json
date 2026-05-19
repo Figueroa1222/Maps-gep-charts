@@ -1,0 +1,17 @@
+{
+  "title": "Impacto por Región",
+  "subtitle": "Incremento proyectado en Power Index (Dic 2025)",
+  "type": "region",
+  "unit": "pts",
+  "data": {
+    "Norte": 18.4,
+    "Centro": 20.1,
+    "Bajío": 20.1,
+    "Occidente": 11.3,
+    "Noroeste": 7.6,
+    "Sureste": 7.2,
+    "Sur": 5.0,
+    "CDMX": 15.0
+  },
+  "colorTheme": "purpleImpact"
+}

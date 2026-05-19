@@ -1,0 +1,39 @@
+{
+  "title": "Quick Wins – Acciones de Impacto Inmediato",
+  "subtitle": "Acciones prioritarias por zona",
+  "type": "highlights",
+  "highlights": [
+    {
+      "region": "Norte",
+      "states": ["Nuevo León"],
+      "color": "#10b981",
+      "label": "Monterrey",
+      "value": "+1.2 pts",
+      "description": "Aumentar pauta digital en Monterrey",
+      "tag": "IMPACTO RÁPIDO",
+      "tagColor": "#064e3b"
+    },
+    {
+      "region": "Bajío",
+      "states": ["Guanajuato", "Querétaro"],
+      "color": "#a855f7",
+      "label": "Bajío",
+      "value": "+1.0 pts",
+      "description": "Refuerzo de TV en Bajío (prime time)",
+      "tag": "IMPACTO RÁPIDO",
+      "tagColor": "#4c1d95"
+    },
+    {
+      "region": "CDMX",
+      "states": ["Ciudad de México"],
+      "color": "#f59e0b",
+      "label": "CDMX",
+      "value": "+0.8 pts",
+      "description": "OOH en puntos de alta movilidad en CDMX",
+      "tag": "IMPACTO RÁPIDO",
+      "tagColor": "#78350f"
+    }
+  ],
+  "baseColor": "rgba(30, 58, 138, 0.4)",
+  "colorTheme": "quickWinsHighlight"
+}

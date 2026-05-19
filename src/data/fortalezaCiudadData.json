@@ -1,0 +1,20 @@
+{
+  "title": "Índice de Fortaleza por Ciudad / DMA",
+  "subtitle": "Tamaño del punto: Índice de Potencial de Mercado (IPM)",
+  "type": "cities",
+  "cities": [
+    { "name": "CDMX", "longitude": -99.1332, "latitude": 19.4326, "value": 79.1 },
+    { "name": "Monterrey", "longitude": -100.3161, "latitude": 25.6866, "value": 77.8 },
+    { "name": "Guadalajara", "longitude": -103.3496, "latitude": 20.6597, "value": 76.5 },
+    { "name": "Cancún", "longitude": -86.8475, "latitude": 21.1619, "value": 63.7 },
+    { "name": "Veracruz", "longitude": -96.1333, "latitude": 19.1738, "value": 64.2 },
+    { "name": "Puebla", "longitude": -98.2062, "latitude": 19.0414, "value": 54.1 },
+    { "name": "Tijuana", "longitude": -117.0382, "latitude": 32.5149, "value": 71.4 },
+    { "name": "Acapulco", "longitude": -99.8901, "latitude": 16.8531, "value": 53.1 },
+    { "name": "Mérida", "longitude": -89.6237, "latitude": 20.9674, "value": 68.5 },
+    { "name": "León", "longitude": -101.6866, "latitude": 21.1250, "value": 72.3 },
+    { "name": "Querétaro", "longitude": -100.3899, "latitude": 20.5888, "value": 74.8 },
+    { "name": "Chihuahua", "longitude": -106.0889, "latitude": 28.6353, "value": 61.2 }
+  ],
+  "colorTheme": "greenRedScale"
+}

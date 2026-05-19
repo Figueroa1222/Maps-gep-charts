@@ -1,0 +1,17 @@
+{
+  "title": "Awareness por Región",
+  "subtitle": "Índice de reconocimiento de marca",
+  "type": "region",
+  "unit": "%",
+  "data": {
+    "Noroeste": 85,
+    "Norte": 92,
+    "Occidente": 72,
+    "Bajío": 88,
+    "Centro": 65,
+    "CDMX": 98,
+    "Sur": 45,
+    "Sureste": 55
+  },
+  "colorTheme": "purpleImpact"
+}

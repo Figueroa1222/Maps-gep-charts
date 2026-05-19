@@ -1,0 +1,17 @@
+{
+  "title": "Fortaleza de Marca por Región",
+  "subtitle": "Índice de Fortaleza de Marca",
+  "type": "region",
+  "unit": "",
+  "data": {
+    "Noroeste": 69.2,
+    "Norte": 69.5,
+    "Occidente": 66.8,
+    "Bajío": 72.1,
+    "Centro": 64.3,
+    "CDMX": 78.3,
+    "Sur": 55.9,
+    "Sureste": 58.7
+  },
+  "colorTheme": "greenRedScale"
+}
