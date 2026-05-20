@@ -23,13 +23,15 @@ import awarenessData from './data/awarenessData.json';
 import penetracionData from './data/penetracionData.json';
 import quickWinsData from './data/quickWinsData.json';
 
+// Stable reference — defined outside component to avoid re-renders
+const penetracionTooltip = ({ stateName, value }) => `${stateName}: ${value}%`;
+
 function App() {
   return (
     <div className="dashboard">
       {/* ===== HEADER ===== */}
       <header className="dashboard-header">
         <h1 className="dashboard-title">
-          <span className="icon">🗺️</span>
           Módulo de Inteligencia Geoespacial
         </h1>
         <p className="dashboard-subtitle">
@@ -46,7 +48,7 @@ function App() {
         <MapCard
           title="Quick Wins – Acciones de Impacto Inmediato"
           subtitle="Zonas prioritarias de inversión"
-          icon="⚡"
+          icon=""
           legendItems={quickWinsData.highlights.map(h => ({
             color: h.color,
             label: `${h.label}: ${h.value}`
@@ -57,7 +59,7 @@ function App() {
               data={buildQuickWinsStateData(quickWinsData)}
               colorTheme={themes.darkBlue}
               showLegend={false}
-              borderColor="#1e3a8a"
+              borderColor="#152238"
             />
             <div className="quick-wins-sidebar">
               {quickWinsData.highlights.map((item, i) => (
@@ -66,7 +68,7 @@ function App() {
                     className="quick-win-icon"
                     style={{ backgroundColor: `${item.color}20`, border: `1px solid ${item.color}` }}
                   >
-                    {i === 0 ? '📈' : i === 1 ? '📺' : '🏙️'}
+                    {i === 0 ? '▲' : i === 1 ? '■' : '●'}
                   </div>
                   <div className="quick-win-info">
                     <div className="quick-win-desc">{item.description}</div>
@@ -94,19 +96,19 @@ function App() {
         <MapCard
           title={impactoData.title}
           subtitle={impactoData.subtitle}
-          icon="📊"
+          icon=""
           legendGradient={{
             label: `Incremento (${impactoData.unit})`,
-            colors: ['#e9d5ff', '#c084fc', '#9333ea', '#581c87'],
+            colors: ['#dbeafe', '#60a5fa', '#3b82f6', '#1e3a8a'],
             min: '0',
             max: '20+',
           }}
         >
           <MexicoChoroplethMap
             dataByRegion={impactoData.data}
-            colorTheme={themes.purpleImpact}
+            colorTheme={themes.blueImpact}
             showLabels={true}
-            borderColor="#0b1426"
+            borderColor="#0f1923"
           />
         </MapCard>
 
@@ -116,7 +118,7 @@ function App() {
         <MapCard
           title={fortalezaCiudadData.title}
           subtitle={fortalezaCiudadData.subtitle}
-          icon="🎯"
+          icon=""
           legendGradient={{
             label: 'Índice de Fortaleza',
             colors: ['#dc2626', '#ea580c', '#eab308', '#10b981', '#047857'],
@@ -129,8 +131,8 @@ function App() {
             colorTheme={themes.greenRedScale}
             sizeRange={[5, 22]}
             showLabels={true}
-            outlineBackgroundColor="rgba(30, 41, 59, 0.4)"
-            outlineBorderColor="#0f172a"
+            outlineBackgroundColor="rgba(21, 34, 56, 0.4)"
+            outlineBorderColor="#0d1b2a"
           />
         </MapCard>
 
@@ -140,7 +142,7 @@ function App() {
         <MapCard
           title={fortalezaRegionData.title}
           subtitle={fortalezaRegionData.subtitle}
-          icon="🏆"
+          icon=""
           legendGradient={{
             label: 'Índice de Fortaleza de Marca',
             colors: ['#dc2626', '#ea580c', '#eab308', '#84cc16', '#047857'],
@@ -152,7 +154,7 @@ function App() {
             dataByRegion={fortalezaRegionData.data}
             colorTheme={themes.greenRedScale}
             showLabels={true}
-            borderColor="#0b1426"
+            borderColor="#0f1923"
           />
         </MapCard>
 
@@ -162,7 +164,7 @@ function App() {
         <MapCard
           title={penetracionData.title}
           subtitle={penetracionData.subtitle}
-          icon="📍"
+          icon=""
           headerRight={
             <div className="badge">
               <span className="badge-dot" style={{ backgroundColor: '#10b981' }} /> Alta
@@ -175,9 +177,7 @@ function App() {
             data={penetracionData.data}
             colorTheme={themes.trafficLight}
             showLegend={false}
-            tooltipFormatter={({ stateName, value }) =>
-              `${stateName}: ${value}%`
-            }
+            tooltipFormatter={penetracionTooltip}
           />
         </MapCard>
 
@@ -187,20 +187,20 @@ function App() {
         <MapCard
           title={awarenessData.title}
           subtitle={awarenessData.subtitle}
-          icon="👁️"
+          icon=""
           legendItems={[
-            { color: '#4c1d95', label: '90-100%' },
-            { color: '#6d28d9', label: '75-89%' },
-            { color: '#8b5cf6', label: '60-74%' },
-            { color: '#a78bfa', label: '40-59%' },
-            { color: '#ddd6fe', label: '<40%' },
+            { color: '#1e3a8a', label: '90-100%' },
+            { color: '#2563eb', label: '75-89%' },
+            { color: '#3b82f6', label: '60-74%' },
+            { color: '#60a5fa', label: '40-59%' },
+            { color: '#bfdbfe', label: '<40%' },
           ]}
         >
           <MexicoChoroplethMap
             dataByRegion={awarenessData.data}
-            colorTheme={themes.purpleImpact}
+            colorTheme={themes.blueImpact}
             showLegend={false}
-            borderColor="#1e1b4b"
+            borderColor="#152238"
           />
         </MapCard>
 

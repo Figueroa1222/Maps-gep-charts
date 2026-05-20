@@ -33,7 +33,7 @@ export function MapCard({
       {/* Header */}
       <div className="map-card-header">
         <div className="map-card-header-left">
-          {icon && <span className="map-card-icon">{icon}</span>}
+          {icon && icon.length > 0 && <span className="map-card-icon">{icon}</span>}
           <div>
             {title && <h3 className="map-card-title">{title}</h3>}
             {subtitle && <p className="map-card-subtitle">{subtitle}</p>}

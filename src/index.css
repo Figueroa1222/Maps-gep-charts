@@ -1,27 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Colores base del dashboard */
-  --bg-primary: #040b16;
-  --bg-card: #0b1426;
-  --bg-card-inner: #060d1a;
-  --border-color: rgba(51, 65, 85, 0.5);
-  --border-accent: rgba(99, 102, 241, 0.3);
+  /* Colores base — Brand Booster palette */
+  --bg-primary: #1a2332;
+  --bg-card: #1e2a3a;
+  --bg-card-inner: #162230;
+  --border-color: rgba(56, 189, 248, 0.10);
+  --border-accent: rgba(56, 189, 248, 0.30);
   
   /* Texto */
-  --text-primary: #f1f5f9;
+  --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #5b7a9d;
   
   /* Acentos */
-  --accent-purple: #a855f7;
-  --accent-green: #10b981;
+  --accent-cyan: #38bdf8;
   --accent-blue: #3b82f6;
+  --accent-green: #10b981;
+  --accent-purple: #8b5cf6;
   --accent-orange: #f59e0b;
   
   /* Sombras */
-  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.05);
+  --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.12);
   
   /* Tipografía */
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;

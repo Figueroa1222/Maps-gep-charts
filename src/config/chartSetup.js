@@ -16,7 +16,6 @@ import {
   SizeScale,
   ProjectionScale,
 } from 'chartjs-chart-geo';
-import ChartDataLabels from 'chartjs-plugin-datalabels';
 
 Chart.register(
   PointElement,
@@ -26,8 +25,8 @@ Chart.register(
   GeoFeature,
   ColorScale,
   SizeScale,
-  ProjectionScale,
-  ChartDataLabels
+  ProjectionScale
 );
 
 export default Chart;
+

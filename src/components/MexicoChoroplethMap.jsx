@@ -28,6 +28,7 @@
  */
 import React, { useRef, useEffect } from 'react';
 import { Chart } from 'chart.js';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { useMexicoGeoData } from '../hooks/useMexicoGeoData';
 import { getRegionForState } from '../config/regionMapping';
 import { themes } from '../config/themes';
@@ -42,7 +43,7 @@ export function MexicoChoroplethMap({
   showLabels = false,
   tooltipFormatter = null,
   regionLabels = null,
-  borderColor = '#0b1426',
+  borderColor = '#1e2a3a',
   borderWidth = 1,
   showOutline = true,
   className = '',
@@ -100,27 +101,23 @@ export function MexicoChoroplethMap({
     };
 
     // Datalabels config for regions
-    // Use a ref-like object so the Set resets on each draw cycle
-    const processedRegionsRef = { current: new Set() };
     let datalabelsConfig = { display: false };
 
     if (showLabels && dataByRegion) {
-      datalabelsConfig = {
-        display: (context) => {
-          const idx = context.dataIndex;
-          // Reset the Set at the beginning of each draw cycle (dataIndex 0)
-          if (idx === 0) {
-            processedRegionsRef.current = new Set();
-          }
-          const feature = context.dataset.data[idx]?.feature;
-          if (!feature) return false;
-          const stateName = feature.properties.name || feature.properties.NAME_1;
-          const region = getRegionForState(stateName);
+      // Pre-compute which dataIndex should show a label (first state per region)
+      const labelIndices = new Set();
+      const seenRegions = new Set();
+      states.forEach((feature, idx) => {
+        const stateName = feature.properties.name || feature.properties.NAME_1;
+        const region = getRegionForState(stateName);
+        if (!seenRegions.has(region)) {
+          seenRegions.add(region);
+          labelIndices.add(idx);
+        }
+      });
 
-          if (processedRegionsRef.current.has(region)) return false;
-          processedRegionsRef.current.add(region);
-          return true;
-        },
+      datalabelsConfig = {
+        display: (context) => labelIndices.has(context.dataIndex),
         formatter: (value, context) => {
           const feature = context.dataset.data[context.dataIndex]?.feature;
           if (!feature) return '';
@@ -138,16 +135,46 @@ export function MexicoChoroplethMap({
     const ctx = canvasRef.current.getContext('2d');
 
     try {
+      // Build plugins config — only include datalabels when needed
+      const pluginsConfig = {
+        legend: { display: false },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: (context) => {
+              const feature = context.raw?.feature;
+              if (!feature) return '';
+              const stateName = feature.properties.name || feature.properties.NAME_1;
+              const value = context.raw?.value;
+              const region = getRegionForState(stateName);
+
+              if (tooltipFormatter) {
+                return tooltipFormatter({ stateName, value, region });
+              }
+
+              return dataByRegion
+                ? `${stateName} (${region}): ${value}`
+                : `${stateName}: ${value}`;
+            },
+          },
+        },
+      };
+
+      // Only add datalabels config when the plugin is actually loaded
+      if (showLabels) {
+        pluginsConfig.datalabels = datalabelsConfig;
+      }
+
       chartRef.current = new Chart(ctx, {
         type: 'choropleth',
         data: chartData,
+        plugins: showLabels ? [ChartDataLabels] : [],
         options: {
           responsive: true,
           maintainAspectRatio: true,
           aspectRatio: 1.6,
-          animation: {
-            duration: 800,
-          },
+          resizeDelay: 200,
+          animation: false,
           scales: {
             projection: {
               axis: 'x',
@@ -166,30 +193,7 @@ export function MexicoChoroplethMap({
                 : false,
             },
           },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              enabled: true,
-              callbacks: {
-                label: (context) => {
-                  const feature = context.raw?.feature;
-                  if (!feature) return '';
-                  const stateName = feature.properties.name || feature.properties.NAME_1;
-                  const value = context.raw?.value;
-                  const region = getRegionForState(stateName);
-
-                  if (tooltipFormatter) {
-                    return tooltipFormatter({ stateName, value, region });
-                  }
-
-                  return dataByRegion
-                    ? `${stateName} (${region}): ${value}`
-                    : `${stateName}: ${value}`;
-                },
-              },
-            },
-            datalabels: datalabelsConfig,
-          },
+          plugins: pluginsConfig,
         },
       });
     } catch (err) {

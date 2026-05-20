@@ -78,11 +78,11 @@ export function createCustomTheme(colors, options = {}) {
  */
 export const themes = {
   /**
-   * Gradiente morado — ideal para impacto, awareness, métricas de negocio
-   * Bajo = violeta claro, Alto = morado oscuro
+   * Gradiente azul — ideal para impacto, awareness, métricas de negocio
+   * Bajo = azul claro, Alto = azul oscuro (Brand Booster palette)
    */
-  purpleImpact: createCustomTheme(
-    ['#e9d5ff', '#c084fc', '#a855f7', '#9333ea', '#7e22ce', '#581c87'],
+  blueImpact: createCustomTheme(
+    ['#bfdbfe', '#93c5fd', '#60a5fa', '#3b82f6', '#2563eb', '#1e3a8a'],
     { quantize: 5 }
   ),
 
